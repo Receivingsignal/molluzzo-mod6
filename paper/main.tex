@@ -1,0 +1,360 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,textwidth=6.3in,textheight=9.2in,centering]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\hypersetup{pdftitle={Strongly balanced Steinhaus triangles modulo six},pdfauthor={}}
+\raggedbottom
+\newtheorem*{theorem}{Theorem}
+\newcommand{\ones}{\mathbf{u}}
+\newcommand{\word}[1]{\mathtt{#1}}
+\newcommand{\rep}[2]{\word{#1}(\word{#2})^\infty}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\raggedbottom
+\title{Strongly balanced Steinhaus triangles modulo six}
+\author{}
+\date{\small Unsigned working draft for review}
+\begin{document}
+\maketitle
+\vspace{-1.8em}
+\begin{abstract}
+Darques gave a balanced triangle modulo six for every admissible size.
+We construct three infinite rows whose prefixes remain balanced under
+successive truncations by twelve digits. A certificate uses only 32
+digits per row. We also study arrays with separate eventual periods
+of twelve along both axes. Their two transient lengths are at most
+four. A parity identity shows that exactly one equals four
+if infinitely many prefixes are balanced. A separate enumeration
+establishes minimality of three rows within this family.
+\end{abstract}
+
+\section{The construction}
+For a row \(x\) of residues modulo six put
+\[
+ a_{0,j}=x_j,\qquad a_{i+1,j}=a_{i,j}+a_{i,j+1}\pmod6,\qquad i,j\ge0.
+\]
+At size \(n\) count all cells with \(i+j<n\). Balance requires equal
+counts, hence \(12\mid n(n+1)\). Consecutive integers are coprime, so
+the admissible residues modulo \(12\) are \(0,3,8,11\).
+
+The weak question asks for infinitely many sizes \cite{C25}.
+Darques \cite{D26} gave a positive answer for every admissible size
+modulo six using eight purely periodic rows indexed by size modulo 24.
+We ask for compatible prefixes. Following \cite[Definition~3]{CE},
+a row of length \(n\) is \emph{strongly balanced} if its prefixes of
+all lengths \(n-12t\ge0\), for integers \(t\ge0\), generate balanced
+triangles. The empty triangle is balanced.
+
+\begin{theorem}
+For each admissible positive \(n\), take the first \(n\) digits of the
+indicated infinite row. This word is strongly balanced.
+\[
+\begin{array}{ccl}
+ n\bmod12 & \text{word} & \text{infinite first row}\\
+ \midrule
+ 0,\,8 & A & \rep{2113}{355410}\\
+ 3     & B & (\word{432402105402})^\infty\\
+ 11    & C & \rep{0412}{155442152445}
+\end{array}
+\]
+\end{theorem}
+
+Repeat only the parenthesized digits and keep the initial zero of \(C\).
+For each residue class the chosen infinite row stays fixed as \(n\)
+increases. The proof in Sections 2--3 is independent of the
+classification in Sections 4--5.
+\newpage
+\section{Proof of sufficiency}
+Fix one word and extend the array
+to the nonnegative quadrant. Its restriction to \(i+j<n\) depends
+only on the prefix of length \(n\), since \(a_{i,j}\) uses
+\(x_j,\ldots,x_{j+i}\). Let \(F(n)\) count the occurrences of
+\(0,\ldots,5\), in order, in that restriction. Write
+\(\ones=(1,1,1,1,1,1)\).
+
+\paragraph{Periodicity.}
+Every word has period \(12\) from index \(4\) on. Adjacent addition
+preserves this property row by row. A row is therefore determined
+by its first \(16\) entries. The certificate in Section~\ref{sec:check}
+shows that rows \(4\) and \(16\) agree on those entries. Applying the
+recurrence to these equal rows proves the second identity below.
+\begin{equation}\label{eq:periods}
+\begin{aligned}
+a_{i,j+12}&=a_{i,j} &&(i\ge0,\ j\ge4),\\
+a_{i+12,j}&=a_{i,j} &&(i\ge4,\ j\ge0).
+\end{aligned}
+\end{equation}
+
+\paragraph{Counting across the boundary.}
+For fully periodic binary arrays, Chappelon's block decomposition
+\cite[Proposition 4.1 and Fig.~9]{C17} gives a quadratic multiplicity
+formula. Here the first four rows and columns require separate
+treatment. Let \(D_s\) be the count vector on \(i+j=s\), and let
+\(e_v\) denote the unit vector for residue \(v\). For \(s\ge8\), move
+the cells of diagonal \(s+12\) with \(i<4\) left by \(12\), and
+those with \(i\ge16\) up by \(12\). The images partition diagonal
+\(s\) and keep their values by \eqref{eq:periods}. In the first
+part the target column is \(s-i\ge5\). In the second part the
+target row is at least \(4\), even in columns \(0,\ldots,3\).
+Thus
+\[
+ D_{s+12}-D_s=\sum_{i=4}^{15}e_{a_{i,s+12-i}}.
+\]
+Sum over \(s=n,\ldots,n+11\) for \(n\ge8\). For each fixed \(i\),
+the columns on the right start at \(n+12-i\ge5\) and run through
+a full period. Since \(F(n)=\sum_{s=0}^{n-1}D_s\), we get
+\begin{equation}\label{eq:diff}
+ F(n+24)-2F(n+12)+F(n)
+ =\sum_{i=4}^{15}\sum_{j=4}^{15}e_{a_{i,j}}=24\ones,
+\end{equation}
+by the square count in Section~\ref{sec:check}.
+
+\paragraph{Initial values.}
+The target \(G(n)=\frac{n(n+1)}{12}\ones\) has second difference \(2\cdot12^2\ones/12=24\ones\).
+For each class let \(b\) be its first size at least \(8\).
+The table gives counts per residue.
+\begin{center}
+\small
+\begin{tabular}{ccrrr}
+\toprule
+Word & \(n\bmod12\) & \(b\) & at \(t=b\) & at \(t=b+12\)\\
+\midrule
+\(A\)&0&12&13&50\\
+\(A\)&8&8&6&35\\
+\(B\)&3&15&20&63\\
+\(C\)&11&11&11&46\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+Thus \(F=G\) at \(b,b+12\) and hence at every \(b+12k\), \(k\ge0\),
+by \eqref{eq:diff}. The remaining size \(3\) gives rows
+\(\word{432},\word{15},\word{0}\). This first row also occurs in
+\cite[Theorem 6.1]{C08}. Each truncation preserves the residue class
+and uses exactly the same row. This proves strong balance.\hfill\(\square\)
+
+\newpage
+\section{A finite certificate}\label{sec:check}
+For each word, the table gives the first \(16\) entries of rows \(0\) through \(16\). The space precedes the repeating block. To reproduce a line, append the digit of index \(4\) to
+the preceding line and add adjacent pairs modulo \(6\).
+Equivalently, start with \(32\) digits and shorten the row at each
+step. The entry \(a_{16,15}\) uses indices through \(31\).
+\begin{center}
+\small
+\setlength{\tabcolsep}{9pt}
+\begin{tabular}{rccc}
+\toprule
+ \(i\)&\(A\)&\(B\)&\(C\)\\
+\midrule
+0&\texttt{2113 355410355410}&\texttt{4324 021054024324}&\texttt{0412 155442152445}\\
+1&\texttt{3240 243513243513}&\texttt{1504 231534201504}&\texttt{4533 043203010230}\\
+2&\texttt{5042 012045012045}&\texttt{0540 540210210540}&\texttt{3203 415233112530}\\
+3&\texttt{5402 132435132435}&\texttt{5345 342312315345}&\texttt{5231 501504231234}\\\addlinespace[2pt]
+4&\texttt{3423 450120450120}&\texttt{2132 105435402132}&\texttt{1540 510540543513}\\
+5&\texttt{1051 351324351324}&\texttt{3453 153123423453}&\texttt{0345 015345312042}\\
+6&\texttt{1504 204501204501}&\texttt{1324 024351051324}&\texttt{3135 102132432402}\\
+7&\texttt{0540 243513243513}&\texttt{4504 201201504504}&\texttt{4420 123450150423}\\\addlinespace[2pt]
+8&\texttt{5342 012045012045}&\texttt{3540 213210543540}&\texttt{2021 351351054054}\\
+9&\texttt{2102 132435132435}&\texttt{2342 345315312342}&\texttt{2234 204201534531}\\
+10&\texttt{3123 450120450120}&\texttt{5105 132402435105}&\texttt{4510 240210213243}\\
+11&\texttt{4351 351324351324}&\texttt{0150 450420120150}&\texttt{3012 042312345015}\\\addlinespace[2pt]
+12&\texttt{1204 204501204501}&\texttt{1054 354021321054}&\texttt{3132 405435135105}\\
+13&\texttt{3240 243513243513}&\texttt{1531 234234531531}&\texttt{4450 453120420153}\\
+14&\texttt{5042 012045012045}&\texttt{0243 510513240243}&\texttt{2354 324324021021}\\
+15&\texttt{5402 132435132435}&\texttt{2012 015045042012}&\texttt{5231 501504231234}\\\addlinespace[2pt]
+16&\texttt{3423 450120450120}&\texttt{2132 105435402132}&\texttt{1540 510540543513}\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each column the entries to the right of the space in rows
+\(4\)--\(7\), \(8\)--\(11\), and \(12\)--\(15\) give \(8\) copies
+of every residue per group. Rows \(4\) and \(16\) coincide.
+For the initial counts, take the first \(t-i\) digits of each row
+\(0\le i<t\), repeating the last twelve digits as needed and using
+row \(i-12\) when \(i\ge16\). The largest initial size is \(27\).
+For example, for \(A\) at \(t=8\) the first four rows contribute
+\((4,4,5,4,5,4)\), and the last four contribute \((2,2,1,2,1,2)\).
+
+
+
+\paragraph{Why distinguish the two questions?}
+The word \(w_{15}\) of \cite{D26} gives 20 copies of every residue at
+length 15. Its prefix \(504\) gives rows \(504,54,3\), with counts
+\((1,0,0,1,2,2)\). By contrast, row \(B\) gives 20 copies at length 15
+and one of each at length 3. This example concerns the displayed
+witness, not the validity of the all-sizes theorem of \cite{D26}.
+
+\paragraph{Overlap with the earlier construction.}
+Applying the periodic count test to the published \(w_{12}\) also
+covers \(0\) and \(23\) modulo \(24\). Thus deleting \(w_0,w_{23}\)
+still leaves a six-row cover of all admissible sizes.
+We make no claim of priority for existence or for such a cover.
+Moreover, \(w_{12}\) already gives strong balance at lengths divisible
+by 12. The distinction concerns coverage of \emph{all} admissible classes.
+Row \(B\) combines \(R_3\) of \cite[Theorem~2]{CE} modulo two with
+the arithmetic progression \(102102\ldots\) modulo three \cite{C08}.
+Marginal balance alone does not imply joint balance.
+For background see \cite{M}. The scope of \cite{B91} and of
+the private communication cited in \cite{C25} remains unclear to us.
+
+\paragraph{Formal verification.}
+In \verb|Molluzzo.lean| (Lean 4.12.0), \verb|Molluzzo.strong_main| fixes
+the word before quantifying over its truncations.
+The theorem \verb|Molluzzo.molluzzo_mod_six| proves the equivalence
+with divisibility using equality of the six counts. Both results
+are independent of Sections 4--5.
+
+\newpage
+\section{How long can the transient be?}
+
+Let \(E\) shift a one-sided infinite row one position to the left and
+\(D=1+E\) take adjacent sums. Write \(a,b\) for the least nonnegative
+integers satisfying, respectively,
+\[
+ E^a(E^{12}-1)x=0,\qquad D^b(D^{12}-1)x=0.
+\]
+These equations express horizontal recurrence from column \(a\) in
+every row and vertical recurrence from row \(b\) in every column.
+We assume both exist. The number 12 need not be a fundamental period.
+
+\paragraph{Uniform bound.}
+In fact \(a,b\le4\). Over each of \(\mathbb F_2,\mathbb F_3\) put
+\(h=4,3\), respectively, the largest power of the characteristic
+dividing 12. The two annihilating polynomials are
+\[
+ P=z^a(z^{12}-1),\qquad Q=(1+z)^b((1+z)^{12}-1).
+\]
+Their monic gcd annihilates the row by B\'ezout's identity. At \(0\)
+the multiplicity in \(Q\) is exactly \(h\); at \(-1\) the multiplicity
+in \(P\) is exactly \(h\). This follows by taking the \(h\)-th power
+of the corresponding separable factorization for exponent \(12/h\).
+Thus replacing either exponent \(a,b\) by its minimum with \(h\)
+leaves the gcd unchanged. Both shortened equations therefore hold.
+Taking the two projections together proves the bound.
+
+\paragraph{A necessary qualification.}
+Periodicity only in a lower-right quadrant is weaker. A row supported
+at index 4 with value 1 there gives zeros throughout columns \(j\ge5\)
+but its initial row fails to repeat horizontally at index 4. Nor is
+periodicity of the initial row alone the two-axis hypothesis.
+
+\paragraph{Exactly one cutoff equals four.}
+Assume infinitely many prefixes are balanced. In some class modulo 12
+the six deviations from the target count vanish infinitely often. By
+Section 2, above size 7 these deviations are polynomials of degree at
+most two in the progression index, even for a nonuniform square.
+Hence they vanish identically. We have balance at \(n,n+12\) for
+some \(n\ge8\), and the interior square must be balanced.
+
+Work modulo 2. Write \(u=x\bmod 2\) and set
+\[
+ Y=E^3(1+E^{12})u,\qquad Z=D^3(1+D^{12})u.
+\]
+By the bound, \(EY=DZ=0\), whence \(DY=Y,\ EZ=Z\).
+Thus \(Y\) is supported at zero and \(Z\) is constant.
+Since the ternary cutoffs are at most three, \(Y_0=1\) exactly if
+\(a=4\), and \(Z_0=1\) exactly if \(b=4\).
+
+The parity of the number of odd digits on diagonal \(s\) is the
+zeroth entry of \((D^{s+1}+E^{s+1})u\), by telescoping
+\(\sum_{i=0}^s D^i E^{s-i}\) using \(D+E=1\).
+For \(n\ge3\), summing the next twelve diagonals gives
+\[
+ \sum_{s=n}^{n+11}(D^{s+1}+E^{s+1})u
+ =D^{n-3}Y+E^{n-3}Z=Y+Z .
+\]
+Indeed \(\sum_{j=0}^{11}D^j=E^3(1+E+E^2)^4\) and
+\(1+E^{12}=D^4(1+E+E^2)^4\), with symmetric identities
+interchanging \(E,D\). Two balanced sizes add \(6n+39\) odd
+digits, so \(Y_0+Z_0=1\) in the binary field. This proves the claim.
+\newpage
+\section{Counting the rows for each progression}
+\small
+
+A row covers \(r\) when it balances \emph{every} length \(r+12k\),
+\(k\ge0\). By Section 4 it suffices to set \(a=b=4\) in the two
+annihilators. Direct factorization gives
+\[
+ \gcd(P,Q)=
+ \begin{cases}
+ z^4(z^{12}-1) &\text{over }\mathbb F_2,\\
+ z^3(z^6-1) &\text{over }\mathbb F_3.
+ \end{cases}
+\]
+Conversely, either gcd equation implies both corresponding equations.
+Thus the binary projection has four free initial bits and a repeating
+block of twelve. The ternary projection has three free initial digits
+and a repeating block of six. This parametrizes \(2^{16}3^9\) labelled
+rows without duplication.
+
+For each residue test the square and both sizes of Section 2, adding
+size 3 when \(r=3\). These tests are necessary and sufficient by
+Sections 2 and 4. First retain the rows passing each marginal test,
+then pair them. Given uniform margins, a \(2\times3\) table is uniform
+exactly when the two cells \((1,1),(1,2)\) each contain a sixth of
+the entries. The six joint values are the digits \(3u+4v\bmod6\)
+for binary and ternary digits \(u,v\). The script
+\verb|enumerate_rows.py| gives:
+\begin{center}
+\begin{tabular}{crrr}
+\toprule
+\(r\)&Binary candidates&Ternary candidates&Joint solutions\\
+\midrule
+0 & 172 & 58 & 26\\
+3 & 130 & 6 & 4\\
+8 & 202 & 38 & 22\\
+11 & 114 & 20 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+There are 52 distinct rows. Only \(A\) and its negative cover two
+classes, both \(0,8\). Hence three rows suffice and are necessary
+within this family, even when the choice may depend on the length.
+Indeed, in a finite cover by strongly balanced prefixes, for each
+class some row works for unbounded lengths in that class. Truncating
+those prefixes gives the whole class. This argument gives no lower
+bound for arbitrary infinite rows.
+
+If only infinitely many balanced lengths are required, Section 4
+allows us to omit the size-3 test. With \verb|--tail| the ternary
+and joint counts for \(r=3\) become 12 and 8. There are 56 rows in
+all. The four extra rows begin \(201,232,405,434\) respectively.
+They work at \(15,27,\ldots\) but fail at \(3\).
+
+\small
+\paragraph{Scope of verification.}
+Existence uses the short certificate. Section 4 uses
+no enumeration. Section 5 uses a separate finite computation. No claim of
+first discovery is made. Independent human review is pending.
+{\footnotesize
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+\bibitem{D26} L. Darques, \emph{A balanced Steinhaus triangle of every admissible size modulo 6},
+Das Buch, Catalia, \href{https://github.com/DasBUCH-Catalia/the-book/releases/tag/v1.0-molluzzo-6}{release v1.0, 8 August 2026},
+\href{https://github.com/DasBUCH-Catalia/the-book/blob/83a19b5ef11702d6cb7a3aeaf6daf9c7ec424236/pages/molluzzo-6/molluzzo-m6-paper.pdf}{paper}.
+\bibitem{B91} D. A. Belitskij, Some infinite series of balanced
+Steinhaus triangles, \emph{Metody Diskretnogo Analiza} \textbf{51}
+(1991), 3--6. \href{https://openalex.org/W7248133126}{OpenAlex W7248133126}
+(record only).
+\bibitem{C08} J. Chappelon, On a problem of Molluzzo concerning
+Steinhaus triangles in finite cyclic groups, \emph{Integers}
+\textbf{8} (2008), A37. \arx{0801.0395}.
+\bibitem{C17} J. Chappelon, Periodic balanced binary triangles,
+\emph{Discrete Math. Theor. Comput. Sci.} \textbf{19} (2017),
+no.~3, paper 13. \arx{1702.03236}.
+\bibitem{C25} J. Chappelon, Balanced Steinhaus triangles,
+preprint (2025). \arx{2508.05159v1}.
+\bibitem{CE} J. Chappelon and S. Eliahou, On the problem of Molluzzo
+for the modulus 4, \emph{Integers} \textbf{12} (2012), A18.
+Preprint (2011), \arx{1102.2065}.
+\bibitem{M} J. C. Molluzzo, \href{https://doi.org/10.1007/BFb0070396}{Steinhaus graphs}, in \emph{Theory and
+Applications of Graphs}, Lecture Notes in Math. \textbf{642},
+Springer, Berlin, 1978, 394--402.
+\end{thebibliography}
+\noindent\textbf{AI disclosure.}
+AI generated the construction, proof, draft and verification code.
+The mathematical and bibliographic checks were also AI-assisted.
+The results and references still require human review.\par}
+\end{document}

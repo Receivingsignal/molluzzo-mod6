@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does a shorter row stay balanced? · Steinhaus triangles modulo 6</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:4vh 5vw;max-width:1150px;background:#f7f5ef;color:#162d36;font:16px/1.65 system-ui,sans-serif}small{color:#286960;font-weight:700;letter-spacing:2px}h1{font-size:clamp(23px,3.4vw,38px);line-height:1.3;margin:.4em 0}p{margin:.65em 0}main{display:grid;grid-template-columns:1.42fr 1fr;align-items:start;gap:24px;margin:24px 0}section{background:white;padding:18px;border-radius:16px;border:1px solid #dedfd7}select,button{padding:8px 11px;font:inherit;color:inherit;background:white;border:1px solid #849c99;border-radius:8px;cursor:pointer}button[aria-pressed=true]{background:#134a4a;color:white}button:disabled{opacity:.4;cursor:default}button{margin:3px 2px 2px 0}svg{display:block;width:100%}#plot{width:100%;margin:18px auto 0}code{display:block;overflow-wrap:anywhere;font-size:17px;letter-spacing:.06em;padding:8px 0}#counts{display:grid;grid-template-columns:repeat(6,1fr);text-align:center;gap:5px;margin:14px 0}b{display:block;border-radius:5px;padding:3px;color:white}h2{margin:0;font-size:21px}a{color:#006c65}footer{font-size:14px;border-top:1px solid #cdd6ce;padding-top:14px}p,footer{color:#435961}@media(max-width:790px){main{display:flex;flex-direction:column;gap:14px}section,aside{width:100%}body{padding-top:18px}section{padding:12px}code{font-size:15px}}
+hr{border:0;margin:14px 0;border-top:1px solid #cedbd5}button{font-size:14px}select{max-width:100%}code{font-size:clamp(13px,3.5vw,16px)}aside{min-width:0}</style>
+<small>MOLLUZZO  /  MOD 6  ·  v0.2.0</small>
+<h1>Does a shorter row stay balanced?</h1>
+<p>Add neighboring digits modulo 6 to form each new row. A triangle is balanced when all six digits occur equally often. Try shortening the top row by 12, then compare the two constructions.</p>
+<main><section><label>Starting size <select id="size"></select></label> <span id="actual"></span><div id="plot"></div></section>
+<aside><label>Construction <select id="kind"><option value="pure">Darques (2026)</option><option value="strong">Three rows</option></select></label><hr>
+<button id="orig">Original</button><button id="cut">Trim 12</button><button id="swap">Reselect at −12</button><button id="step">Trim 24</button>
+<p id="hint"></p>
+<small>TOP ROW RULE</small>
+<code id="word"></code>
+<h2 id="status" aria-live="polite"></h2><div id="counts"></div>
+<p id="note"></p>
+</aside></main>
+<footer>Numerical data for the eight comparison rows come from Table 1 of <a href="https://github.com/DasBUCH-Catalia/the-book/blob/83a19b5ef11702d6cb7a3aeaf6daf9c7ec424236/pages/molluzzo-6/molluzzo-m6-paper.pdf">L. Darques, 2026</a>. At size 15 select Trim 12, then try Reselect at −12. At size 36 the published row also passes. For the three-row argument see the <a href="paper/main.pdf">working draft</a>. The diagram recomputes all entries locally for sizes up to 71.</footer>
+<script>
+const table={"0":"240543513213213510540240","3":"531534231231504501204204","8":"540210543213513540510543","11":"501231234231501534234534","12":"243540213513210513240540","15":"504531204201504234204504","20":"210513543543513210240240","23":"513213243210510243240240"};
+const $=id=>document.getElementById(id),colors=['#39516b','#00746b','#9a5419','#774580','#aa3946','#35619c'];
+for(let n=3;n<72;n++)if(table[n%24])$('size').add(new Option(n,n));
+$('size').value='15';
+function draw(mode){lastMode=mode;
+ const m=Number($('size').value),n=m-(mode=='orig'?0:mode=='step'?24:12),base=mode=='swap'?n:m,pure=$('kind').value=='pure',period=pure?24:12,key=base%period;
+ const [prefix,w]=pure?['',table[key]]:key===3?['','432402105402']:key===11?['0412','155442152445']:['2113','355410'];
+ for(let id of ['orig','cut','swap','step']){$(id).setAttribute('aria-pressed',String(id==mode));$(id).disabled=m<=(id=='orig'?0:id=='step'?24:12)}
+ $('actual').textContent='Showing n = '+n;
+ $('hint').textContent='Select by '+base+' mod '+period+' = '+key+'. Repeat the block in parentheses and take the first '+n+' digits.';
+ $('word').textContent=prefix+'('+w+')';
+ let row=Array.from((prefix+w.repeat(12)).slice(0,n),Number),cnt=[0,0,0,0,0,0],s='';
+ for(let i=0;i<n;i++){
+  row.forEach((a,j)=>{cnt[a]++;let x=10+20*j+10*i,y=10+18*i;s+='<circle cx="'+x+'" cy="'+y+'" r="9" fill="'+colors[a]+'"/><text x="'+x+'" y="'+(y+4)+'">'+a+'</text>'});
+  row=row.slice(1).map((a,j)=>(a+row[j])%6)
+ }
+ $('plot').style.maxWidth=n*38+'px';
+ $('plot').innerHTML='<svg viewBox="0 0 '+(n*20)+' '+(n*18+2)+'" role="img" aria-label="Steinhaus triangle of size '+n+'" fill="white" text-anchor="middle" font-size="11">'+s+'</svg>';
+ $('counts').innerHTML=cnt.map((v,i)=>'<div><b style="background:'+colors[i]+'">'+i+'</b>'+v+'</div>').join('');
+ const ok=new Set(cnt).size==1;
+ $('status').textContent=(ok?'Balanced':'Unbalanced')+' · Target '+(n*(n+1)/12)+' each';
+ $('status').style.color=ok?colors[1]:colors[4];
+ $('note').textContent=!ok?'The original row fails at this length. Reselect the block for the shorter length to restore balance.':!pure?'Each of the three strong-balance rows stays balanced after removing any multiple of 12 digits.':mode=='cut'?'Trimming 12 worked for this example. Try size 15 to see where it fails.':mode=='step'?'Trimming 24 preserves the remainder and the guarantee.':mode=='swap'?'The shorter length now selects its own block. This tests existence at that size.':'The published table chooses a word by the remainder modulo 24. Does this word still work after removing 12 digits?';
+}
+for(let id of ['orig','cut','swap','step'])$(id).onclick=()=>draw(id);
+let lastMode='orig';$('kind').onchange=()=>draw(lastMode);$('size').onchange=()=>draw('orig');draw('orig');
+</script></html>
